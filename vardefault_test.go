@@ -54,8 +54,8 @@ func TestVardefaultParsing(t *testing.T) {
 
 	tmp, _ := os.CreateTemp(t.TempDir(), "")
 	t.Cleanup(func() {
-		tmp.Close()           //nolint:errcheck,gosec // Just cleanup, will be closed automatically
-		os.Remove(tmp.Name()) //nolint:errcheck,gosec // Just cleanup of tmp-file
+		_ = tmp.Close()
+		_ = os.Remove(tmp.Name())
 	})
 	yamlData := "---\nmy_secret_value: veryverysecretkey\nunknownkey: hi there\nint_var: 42\n"
 	_, err = tmp.WriteString(yamlData)
