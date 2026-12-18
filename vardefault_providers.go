@@ -3,7 +3,7 @@ package rconfig
 import (
 	"os"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 // VarDefaultsFromYAMLFile reads contents of a file and calls VarDefaultsFromYAML
@@ -19,7 +19,7 @@ func VarDefaultsFromYAMLFile(filename string) map[string]string {
 // VarDefaultsFromYAML creates a vardefaults map from YAML raw data
 func VarDefaultsFromYAML(in []byte) map[string]string {
 	out := make(map[string]string)
-	err := yaml.Unmarshal(in, &out)
+	err := yaml.Load(in, &out)
 	if err != nil {
 		return make(map[string]string)
 	}
