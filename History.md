@@ -1,3 +1,8 @@
+# 2.6.4 / 2026-12-18
+
+  * chore: update go.yaml.in/yaml to v4
+  * fix(deps): update module github.com/spf13/pflag to v1.1.0 (#14)
+
 # 2.6.3 / 2026-11-04
 
   * fix(deps): update module github.com/stretchr/testify to v1.12.1 (#12)
